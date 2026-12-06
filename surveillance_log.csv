@@ -1,0 +1,134 @@
+Time,Event,Zone,Confidence
+2026-03-15 09:36:05,Fire detected,,
+2026-03-15 09:36:24,Fire detected,,
+2026-03-15 09:36:31,Abandoned object detected,,
+2026-03-15 09:36:35,Fire detected,,
+2026-03-15 09:37:29,Fire detected,,
+2026-03-15 09:37:36,Fire detected,,
+2026-03-15 09:37:43,Fire detected,,
+2026-03-15 09:37:49,Fire detected,,
+2026-03-15 09:41:41,Fire detected,,
+2026-03-15 09:41:42,Fire detected,,
+2026-03-15 09:41:42,Fire detected,,
+2026-03-15 09:41:42,Fire detected,,
+2026-03-15 09:41:42,Fire detected,,
+2026-03-15 09:41:43,Fire detected,,
+2026-03-15 09:41:43,Fire detected,,
+2026-03-15 09:41:43,Fire detected,,
+2026-03-15 09:41:43,Fire detected,,
+2026-03-15 09:41:44,Fire detected,,
+2026-03-15 09:41:44,Fire detected,,
+2026-03-15 09:41:45,Fire detected,,
+2026-03-15 09:41:45,Fire detected,,
+2026-03-15 09:41:45,Fire detected,,
+2026-03-15 09:41:45,Fire detected,,
+2026-03-15 09:41:46,Fire detected,,
+2026-03-15 09:41:46,Fire detected,,
+2026-03-15 09:41:46,Fire detected,,
+2026-03-15 09:41:47,Fire detected,,
+2026-03-15 09:41:47,Fire detected,,
+2026-03-15 09:41:47,Fire detected,,
+2026-03-15 09:41:47,Fire detected,,
+2026-03-15 09:41:48,Fire detected,,
+2026-03-15 09:41:48,Fire detected,,
+2026-03-15 09:41:48,Fire detected,,
+2026-03-15 09:41:48,Fire detected,,
+2026-03-15 09:41:49,Fire detected,,
+2026-03-15 09:41:50,Fire detected,,
+2026-03-15 09:41:50,Fire detected,,
+2026-03-15 09:41:50,Fire detected,,
+2026-03-15 09:41:50,Fire detected,,
+2026-03-15 09:41:50,Fire detected,,
+2026-03-15 09:41:51,Fire detected,,
+2026-03-15 09:41:51,Fire detected,,
+2026-03-15 09:41:51,Fire detected,,
+2026-03-15 09:41:51,Fire detected,,
+2026-03-15 09:41:52,Fire detected,,
+2026-03-15 09:41:52,Fire detected,,
+2026-03-15 09:41:53,Fire detected,,
+2026-03-15 09:41:53,Fire detected,,
+2026-03-15 09:41:53,Fire detected,,
+2026-03-15 09:41:53,Fire detected,,
+2026-03-15 09:41:53,Fire detected,,
+2026-03-15 09:41:54,Fire detected,,
+2026-03-15 09:41:54,Fire detected,,
+2026-03-15 09:41:55,Fire detected,,
+2026-03-15 09:41:55,Fire detected,,
+2026-03-15 09:41:55,Fire detected,,
+2026-03-15 09:41:55,Fire detected,,
+2026-03-15 09:41:56,Fire detected,,
+2026-03-15 09:41:56,Fire detected,,
+2026-03-15 09:41:56,Fire detected,,
+2026-03-15 09:41:56,Fire detected,,
+2026-03-15 09:41:57,Fire detected,,
+2026-03-15 09:41:57,Fire detected,,
+2026-03-15 09:41:58,Fire detected,,
+2026-03-15 09:41:58,Fire detected,,
+2026-03-15 09:41:58,Fire detected,,
+2026-03-15 09:41:58,Fire detected,,
+2026-03-15 09:41:58,Fire detected,,
+2026-03-15 09:41:59,Fire detected,,
+2026-03-15 09:41:59,Fire detected,,
+2026-03-15 09:41:59,Fire detected,,
+2026-03-15 09:41:59,Fire detected,,
+2026-03-15 09:42:00,Fire detected,,
+2026-03-15 09:42:00,Fire detected,,
+2026-03-15 09:42:01,Fire detected,,
+2026-03-15 09:42:01,Fire detected,,
+2026-03-15 09:42:01,Fire detected,,
+2026-03-15 09:42:01,Fire detected,,
+2026-03-15 09:42:01,Fire detected,,
+2026-03-15 09:42:02,Fire detected,,
+2026-03-15 09:42:02,Fire detected,,
+2026-03-15 09:42:02,Fire detected,,
+2026-03-15 09:42:03,Fire detected,,
+2026-03-15 09:42:03,Fire detected,,
+2026-03-15 09:42:03,Fire detected,,
+2026-03-15 09:42:03,Fire detected,,
+2026-03-15 09:42:04,Fire detected,,
+2026-03-15 09:42:04,Fire detected,,
+2026-09-01 19:32:16,Fire Detected,Zone 1,0.65
+2026-09-01 19:32:26,Fire Detected,Zone 1,0.62
+2026-09-01 19:32:38,Fire Detected,Zone 1,0.57
+2026-09-01 19:33:24,Fire Detected,Zone 1,0.56
+2026-09-01 19:33:35,Fire Detected,Zone 1,0.57
+2026-09-01 19:34:30,Crowd Gathering (10 persons),Zone 3,0.0
+2026-09-01 19:35:19,Fire Detected,Zone 1,0.6
+2026-09-01 22:58:58,Fire Detected,Zone 1,0.5
+2026-09-01 22:59:11,Fire Detected,Zone 1,0.64
+2026-09-01 22:59:15,Weapon: knife,Zone 4,0.51
+2026-09-01 22:59:30,Weapon: knife,Zone 4,0.51
+2026-09-01 22:59:40,Weapon: knife,Zone 4,0.42
+2026-09-01 22:59:43,Fire Detected,Zone 1,0.5
+2026-09-01 23:00:10,Weapon: knife,Zone 4,0.4
+2026-09-01 23:00:19,Fire Detected,Zone 1,0.75
+2026-09-01 23:00:34,Fire Detected,Zone 1,0.56
+2026-09-01 23:01:09,Fire Detected,Zone 1,0.56
+2026-09-01 23:01:19,Fire Detected,Zone 1,0.61
+2026-09-01 23:31:45,Fire Detected,Zone 1,0.51
+2026-09-01 23:31:57,Fire Detected,Zone 1,0.63
+2026-09-01 23:32:14,Fire Detected,Zone 1,0.53
+2026-09-01 23:32:26,Fire Detected,Zone 1,0.54
+2026-09-01 23:33:53,Fire Detected,Zone 1,0.56
+2026-09-01 23:34:04,Fire Detected,Zone 1,0.56
+2026-09-01 23:35:02,Crowd Gathering (12 persons),Zone 3,0.0
+2026-09-02 20:59:44,Fire Detected,Zone 1,0.51
+2026-09-02 21:00:40,Fire Detected,Zone 1,0.56
+2026-09-02 21:01:38,Crowd Gathering (8 persons),Zone 3,0.0
+2026-09-02 21:02:51,Fire Detected,Zone 1,0.56
+2026-09-02 21:03:01,Fire Detected,Zone 1,0.54
+2026-09-02 21:03:11,Fire Detected,Zone 1,0.63
+2026-09-03 15:51:12,Fire Detected,Zone 1,0.53
+2026-09-03 15:51:27,Fire Detected,Zone 1,0.58
+2026-09-03 15:51:39,Crowd Gathering (3 persons),Zone 3,0.0
+2026-09-03 15:52:20,Fire Detected,Zone 1,0.56
+2026-09-03 15:52:30,Fire Detected,Zone 1,0.62
+2026-09-03 15:53:16,Crowd Gathering (3 persons),Zone 3,0.0
+2026-09-05 13:52:00,Fire Detected,Zone 1,0.56
+2026-09-05 13:52:50,Crowd Gathering (12 persons),Zone 3,0.0
+2026-09-05 13:53:00,Crowd Gathering (7 persons),Zone 3,0.0
+2026-12-06 19:13:23,Fire Detected,Zone 1,0.61
+2026-12-06 19:13:45,Fire Detected,Zone 1,0.55
+2026-12-06 19:52:29,Fire Detected,Zone 1,0.65
+2026-12-06 19:52:54,Fire Detected,Zone 1,0.52
+2026-12-06 19:55:35,Fire Detected,Zone 1,0.56
