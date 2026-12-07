@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Surveillance System</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #0b0f19; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        header {
+            background: #111827; border-bottom: 1px solid #1f2937;
+            padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .title-group { display: flex; align-items: center; gap: 12px; }
+        .pulse { width: 12px; height: 12px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
+        h1 { font-size: 1.25rem; letter-spacing: 0.5px; color: #38bdf8; }
+
+        .controls { display: flex; align-items: center; gap: 12px; }
+        .stat-pill {
+            background: #1f2937; padding: 6px 14px; border-radius: 6px;
+            font-size: 0.85rem; font-weight: 600; color: #34d399; border: 1px solid #374151;
+        }
+        button, .btn-link {
+            background: #2563eb; color: white; border: none; padding: 8px 14px;
+            border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            text-decoration: none; transition: background 0.2s;
+        }
+        button:hover, .btn-link:hover { background: #1d4ed8; }
+        .btn-secondary { background: #374151; }
+        .btn-secondary:hover { background: #4b5563; }
+        .btn-danger { background: #991b1b; }
+        .btn-danger:hover { background: #7f1d1d; }
+
+        .container {
+            display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px;
+            padding: 16px; flex: 1; overflow: hidden;
+        }
+        .card {
+            background: #111827; border: 1px solid #1f2937; border-radius: 10px;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .card-header {
+            padding: 12px 16px; background: #161e2e; border-bottom: 1px solid #1f2937;
+            font-weight: 600; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .video-wrapper {
+            flex: 1; display: flex; align-items: center; justify-content: center; background: #000; padding: 8px;
+        }
+        .video-wrapper img { max-width: 100%; max-height: 100%; border-radius: 6px; }
+
+        .table-wrapper { flex: 1; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th {
+            position: sticky; top: 0; background: #1f2937; color: #9ca3af;
+            text-align: left; padding: 10px 12px; font-weight: 600;
+        }
+        td { padding: 10px 12px; border-bottom: 1px solid #1f2937; }
+        tr:hover { background: #1a2234; }
+
+        .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .zone-1 { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .zone-2 { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+        .zone-3 { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+        .zone-4 { background: rgba(217, 70, 239, 0.2); color: #e879f9; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title-group">
+        <div class="pulse"></div>
+        <h1>AI SMART SURVEILLANCE SYSTEM</h1>
+    </div>
+    <div class="controls">
+        <span class="stat-pill" id="modeBadge">MODE: LIVE CAMERA</span>
+        <span class="stat-pill" id="fpsBadge">FPS: 0</span>
+        <button class="btn-secondary" onclick="toggleMode()">Switch Camera / Demo Video</button>
+        <button class="btn-danger" onclick="clearLogs()">Clear Logs</button>
+        <a href="/download_csv" class="btn-link">Download CSV</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <span>MULTI-ZONE REAL-TIME ANALYTICS FEED</span>
+            <span style="color: #9ca3af; font-size: 0.8rem;">4 Active Detection Zones</span>
+        </div>
+        <div class="video-wrapper">
+            <img src="/video_feed" alt="Live Surveillance Feed">
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span>LIVE SURVEILLANCE LOGS (surveillance_log.csv)</span>
+            <span style="color: #10b981; font-size: 0.8rem;">● Live Sync</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Zone</th>
+                        <th>Event</th>
+                        <th>Conf</th>
+                    </tr>
+                </thead>
+                <tbody id="logTableBody">
+                    <tr><td colspan="4" style="text-align:center; color:#6b7280;">Waiting for events...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function fetchLogs() {
+        try {
+            const res = await fetch('/api/logs');
+            const data = await res.json();
+
+            document.getElementById('fpsBadge').textContent = `FPS: ${data.fps}`;
+            document.getElementById('modeBadge').textContent = `MODE: ${data.mode}`;
+
+            const tbody = document.getElementById('logTableBody');
+            if (!data.logs || data.logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6b7280;">No alerts logged yet...</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.logs.map(row => {
+                const zoneClass = String(row.Zone).toLowerCase().replace(' ', '-');
+                const timeParts = String(row.Time).split(' ');
+                const timeShort = timeParts.length > 1 ? timeParts[1] : row.Time;
+                return `
+                    <tr>
+                        <td style="color:#9ca3af;">${timeShort}</td>
+                        <td><span class="badge ${zoneClass}">${row.Zone}</span></td>
+                        <td style="font-weight:500;">${row.Event}</td>
+                        <td>${row.Confidence !== "" ? row.Confidence : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    async function toggleMode() {
+        const res = await fetch('/api/toggle_mode', { method: 'POST' });
+        const data = await res.json();
+        document.getElementById('modeBadge').textContent = `MODE: ${data.mode}`;
+    }
+
+    async function clearLogs() {
+        await fetch('/api/clear_logs', { method: 'POST' });
+        fetchLogs();
+    }
+
+    setInterval(fetchLogs, 2000);
+    fetchLogs();
+</script>
+
+</body>
+</html>
